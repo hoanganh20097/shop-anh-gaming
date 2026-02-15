@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANH GAMING - Shop Acc Uy Tín</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CORE STYLES --- */
+        :root {
+            --bg-body: #f0f2f5; --bg-header: #ffffff; --text-main: #333333; --text-sub: #666666;
+            --accent-green: #2ecc71; --accent-blue: #3498db; --btn-red-start: #ff4757; 
+            --overlay: rgba(0, 0, 0, 0.6);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-main); padding-bottom: 50px; }
+        a { text-decoration: none; color: inherit; cursor: pointer; }
+        ul { list-style: none; }
+
+        /* HEADER */
+        header { background: var(--bg-header); height: 70px; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .logo { font-size: 24px; font-weight: 900; color: #333; text-transform: uppercase; cursor: pointer; }
+        .logo span { color: #ff4757; }
+        .right-area { display: flex; align-items: center; gap: 20px; }
+        .auth-btns button { background: #3498db; border: none; color: white; padding: 8px 20px; border-radius: 5px; font-weight: 700; cursor: pointer; }
+        .user-profile { display: flex; align-items: center; gap: 10px; cursor: pointer; background: #f1f2f6; padding: 5px 15px; border-radius: 30px; }
+        .user-avatar img { width: 35px; height: 35px; border-radius: 50%; }
+        .user-info { display: flex; flex-direction: column; line-height: 1.2; }
+        .user-name { font-weight: 700; font-size: 14px; }
+        .user-balance { color: #ff4757; font-size: 12px; font-weight: bold; }
+
+        /* MAIN */
+        .main-container { max-width: 1200px; margin: 30px auto; padding: 0 15px; }
+        .shop-tabs { display: flex; gap: 10px; margin-bottom: 25px; overflow-x: auto; padding-bottom: 5px; }
+        .shop-tab { padding: 10px 25px; background: #fff; border-radius: 50px; cursor: pointer; font-weight: bold; border: 1px solid #ddd; color: #555; transition: 0.3s; white-space: nowrap; }
+        .shop-tab.active { background: #ff4757; color: #fff; border-color: #ff4757; }
+        .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
+        
+        /* CARD */
+        .game-card { background: #fff; border-radius: 12px; overflow: hidden; transition: 0.3s; position: relative; border: 1px solid #eee; display: flex; flex-direction: column; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .game-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-color: #ff4757; }
+        .game-thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+        .game-content { padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .game-title { font-size: 16px; font-weight: 800; color: #2c3e50; margin-bottom: 5px; height: 40px; overflow: hidden; }
+        .stock-count { font-size: 13px; color: #7f8c8d; margin-bottom: 10px; min-height: 20px; font-weight: 500; }
+        .game-price { font-size: 18px; color: #e74c3c; font-weight: 800; display: block; margin-top: 10px; }
+        
+        .tag-type { position: absolute; top: 10px; right: 10px; padding: 4px 10px; font-size: 11px; font-weight: bold; border-radius: 4px; color: #fff; z-index: 2; }
+        .tag-random { background: #2ecc71; } .tag-vip { background: #f1c40f; color: #333; } .tag-service { background: #3498db; }
+
+        .btn-view-all { background: #ff4757; border: none; border-radius: 8px; padding: 10px 0; width: 100%; color: #fff; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .btn-view-all.service { background: #3498db; }
+        .btn-view-all:disabled { background: #ccc; cursor: not-allowed; }
+
+        /* MODALS */
+        .modal { display: none; position: fixed; z-index: 1001; left: 0; top: 0; width: 100%; height: 100%; background-color: var(--overlay); backdrop-filter: blur(2px); overflow-y: auto; }
+        .modal-content { background: #fff; margin: 5vh auto; padding: 30px; width: 90%; max-width: 600px; border-radius: 15px; position: relative; color: #333; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; color: #999; }
+        .form-control { width: 100%; padding: 12px; background: #f8f9fa; border: 1px solid #ddd; color: #333; margin-bottom: 15px; border-radius: 8px; outline: none; }
+        .btn-submit { width: 100%; padding: 12px; background: #2c3e50; border: none; color: #fff; font-weight: bold; border-radius: 8px; cursor: pointer; }
+        
+        /* DEPOSIT TABS */
+        .deposit-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+        .deposit-tab { flex: 1; padding: 10px; text-align: center; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; font-weight: bold; color: #777; }
+        .deposit-tab.active { background: #3498db; color: #fff; border-color: #3498db; }
+        .qr-container { text-align: center; background: #f8f9fa; padding: 20px; border-radius: 10px; border: 1px solid #eee; }
+        .qr-img { width: 100%; max-width: 250px; border-radius: 10px; border: 1px solid #ddd; margin-bottom: 10px; }
+        .bank-note { font-size: 13px; color: #e74c3c; font-weight: bold; background: #fff; padding: 10px; border-radius: 5px; border: 1px dashed #e74c3c; display: inline-block; }
+
+        /* NOTIFICATION */
+        #toast-box { position: fixed; bottom: 20px; right: 20px; z-index: 3000; display: flex; flex-direction: column; gap: 10px; }
+        .toast { background: #2ecc71; color: #fff; padding: 15px 20px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); animation: slideIn 0.3s; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+        /* TABLE & ADMIN */
+        .admin-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+        .admin-table th { background: #f1f2f6; padding: 12px; border: 1px solid #eee; }
+        .admin-table td { padding: 10px; border: 1px solid #eee; text-align: center; }
+        .btn-action { padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; color: #fff; font-size: 11px; margin: 2px; }
+        .btn-done { background: #2ecc71; } .btn-cancel { background: #e74c3c; } .btn-process { background: #3498db; }
+        
+        .admin-tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 10px; overflow-x: auto; }
+        .admin-tab { padding: 8px 15px; cursor: pointer; font-weight: bold; color: #777; border-radius: 5px; white-space: nowrap; }
+        .admin-tab:hover { background: #eee; }
+        .admin-tab.active { background: #3498db; color: #fff; }
+        
+        .section-title { font-weight: bold; color: #34495e; margin: 20px 0 10px; border-left: 4px solid #3498db; padding-left: 10px; }
+        .dropdown-menu { position: absolute; top: 65px; right: 30px; background: #fff; border: 1px solid #eee; border-radius: 10px; width: 220px; display: none; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .dropdown-menu a { padding: 12px 20px; border-bottom: 1px solid #f5f5f5; display: block; font-size: 14px; color: #555; }
+        .dropdown-menu a:hover { background: #f9f9f9; color: #3498db; }
+        .show { display: flex; }
+        .game-grid:hover { cursor: url('https://cdn-icons-png.flaticon.com/32/616/616430.png'), auto; }
+    </style>
+</head>
+<body onload="initSystem()">
+
+    <div id="toast-box"></div>
+
+    <header>
+        <div class="logo-area"><div class="logo" onclick="location.reload()">ANH<span> GAMING</span></div></div>
+        <div class="right-area">
+            <div id="auth-guest" class="auth-btns"><button onclick="openModal('loginModal')">Đăng Nhập</button></div>
+            <div id="auth-user" class="user-profile" style="display: none;" onclick="toggleDropdown()">
+                <div class="user-avatar"><img src="https://placehold.co/50x50/3498db/ffffff?text=U"></div>
+                <div class="user-info"><span class="user-name" id="display-username">Khách</span><span class="user-balance" id="display-balance">0 đ</span></div>
+                <i class="fas fa-chevron-down" style="font-size: 12px; margin-left: 5px; color: #888;"></i>
+            </div>
+        </div>
+        <div id="userDropdown" class="dropdown-menu">
+            <a onclick="openDepositModal()"><i class="fas fa-wallet"></i> Nạp Tiền</a>
+            <a onclick="openHistory()"><i class="fas fa-history"></i> Lịch sử</a>
+            <a onclick="openModal('changePassModal')"><i class="fas fa-key"></i> Đổi Mật Khẩu</a>
+            <a id="btn-admin-panel" style="display:none; color: #f39c12;" onclick="openAdmin()"><i class="fas fa-user-shield"></i> Admin Panel <span id="admin-badge-menu" style="background:red; color:#fff; padding:2px 5px; font-size:10px; border-radius:50%; display:none">0</span></a>
+            <a onclick="logout()"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div style="width:100%; height: 280px; background: url('https://placehold.co/1200x300/3498db/ffffff?text=ANH+GAMING+STORE') center/cover; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);"></div>
+        <div class="shop-tabs">
+            <div class="shop-tab active" onclick="filterShop('all', this)">TẤT CẢ</div>
+            <div class="shop-tab" onclick="filterShop('random', this)">📦 KHO RANDOM</div>
+            <div class="shop-tab" onclick="filterShop('single', this)">👑 ACC VIP</div>
+            <div class="shop-tab" onclick="filterShop('service', this)">🛠️ DỊCH VỤ CÀY THUÊ</div>
+        </div>
+        <div class="game-grid" id="product-list"></div>
+    </div>
+
+    <div id="loginModal" class="modal"><div class="modal-content" style="max-width:400px"><span class="close-btn" onclick="closeModal('loginModal')">&times;</span><h2 style="text-align:center;">ĐĂNG NHẬP</h2><form onsubmit="handleLogin(event)"><input type="text" id="login-user" class="form-control" placeholder="Tài khoản" required><input type="password" id="login-pass" class="form-control" placeholder="Mật khẩu" required><button type="submit" class="btn-submit">ĐĂNG NHẬP</button><p style="margin-top:15px;text-align:center;color:#888;font-size:13px;cursor:pointer" onclick="closeModal('loginModal');openModal('registerModal')">Chưa có tài khoản? <b>Đăng ký ngay</b></p></form></div></div>
+    <div id="registerModal" class="modal"><div class="modal-content" style="max-width:400px"><span class="close-btn" onclick="closeModal('registerModal')">&times;</span><h2 style="text-align:center;">ĐĂNG KÝ</h2><form onsubmit="handleRegister(event)"><input type="text" id="reg-user" class="form-control" placeholder="Tên đăng nhập" required><input type="password" id="reg-pass" class="form-control" placeholder="Mật khẩu" required><button type="submit" class="btn-submit" style="background:#27ae60">ĐĂNG KÝ</button></form></div></div>
+    <div id="changePassModal" class="modal"><div class="modal-content" style="max-width:400px"><span class="close-btn" onclick="closeModal('changePassModal')">&times;</span><h2 style="text-align:center;">ĐỔI MẬT KHẨU</h2><form onsubmit="handleUserChangePass(event)"><input type="password" id="cp-old" class="form-control" placeholder="Mật khẩu cũ" required><input type="password" id="cp-new" class="form-control" placeholder="Mật khẩu mới" required><input type="password" id="cp-confirm" class="form-control" placeholder="Xác nhận mới" required><button type="submit" class="btn-submit">LƯU THAY ĐỔI</button></form></div></div>
+    
+    <div id="depositModal" class="modal">
+        <div class="modal-content" style="max-width:600px">
+            <span class="close-btn" onclick="closeModal('depositModal')">&times;</span>
+            <h2 style="text-align:center; color:#3498db; margin-bottom:20px">NẠP TIỀN TÀI KHOẢN</h2>
+            <div class="deposit-tabs">
+                <div class="deposit-tab active" onclick="switchDepTab('bank', this)">CHUYỂN KHOẢN (QR)</div>
+                <div class="deposit-tab" onclick="switchDepTab('card', this)">NẠP THẺ CÀO</div>
+            </div>
+            <div id="tab-bank" style="display:block">
+                <div class="form-group"><label style="font-weight:bold; color:#555">Chọn mệnh giá nạp:</label><select id="bank-amount" class="form-control" onchange="updateQR()"><option value="10000">10.000đ</option><option value="20000">20.000đ</option><option value="50000">50.000đ</option><option value="100000">100.000đ</option><option value="200000">200.000đ</option><option value="500000">500.000đ</option></select></div>
+                <div class="qr-container"><p style="margin-bottom:10px; font-size:14px">Quét mã để nạp tự động (Nội dung chính xác):</p><img id="vietqr-img" src="" class="qr-img" alt="QR Code"><br><div class="bank-note">Nội dung CK: <span id="qr-content" style="color:#333; font-weight:800; user-select:all">NAPTIEN...</span></div><p style="margin-top:10px; font-size:12px; color:#888">*Tiền sẽ được duyệt sau 1-5 phút khi Admin nhận được.</p></div>
+                <button class="btn-submit" onclick="handleBankTransferConfirm()" style="background:#2ecc71; margin-top:15px">XÁC NHẬN ĐÃ CHUYỂN KHOẢN</button>
+            </div>
+            <div id="tab-card" style="display:none">
+                <form onsubmit="handleDepositCard(event)">
+                    <select id="card-type" class="form-control"><option value="">-- Loại thẻ --</option><option value="Viettel">Viettel</option><option value="Vinaphone">Vinaphone</option><option value="Mobifone">Mobifone</option><option value="Zing">Zing</option></select>
+                    <select id="card-amount" class="form-control"><option value="">-- Mệnh giá --</option><option value="10000">10.000đ</option><option value="20000">20.000đ</option><option value="50000">50.000đ</option><option value="100000">100.000đ</option><option value="200000">200.000đ</option><option value="500000">500.000đ</option></select>
+                    <input type="text" id="card-seri" class="form-control" placeholder="Số Seri" required><input type="text" id="card-code" class="form-control" placeholder="Mã thẻ" required><button type="submit" class="btn-submit" style="background:#e67e22">GỬI THẺ DUYỆT</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div id="serviceModal" class="modal"><div class="modal-content" style="max-width:500px"><span class="close-btn" onclick="closeModal('serviceModal')">&times;</span><h2 style="text-align:center;color:#3498db">THÔNG TIN CÀY THUÊ</h2><input type="hidden" id="service-id-hidden"><input type="text" id="svc-user" class="form-control" placeholder="Tài khoản Game"><input type="text" id="svc-pass" class="form-control" placeholder="Mật khẩu Game"><input type="text" id="svc-2fa" class="form-control" placeholder="Mã 2FA (Nếu có)"><textarea id="svc-note" class="form-control" rows="2" placeholder="Ghi chú..."></textarea><button class="btn-submit" style="background:#3498db" onclick="submitServiceOrder()">GỬI YÊU CẦU</button></div></div>
+    <div id="historyModal" class="modal"><div class="modal-content" style="max-width:800px"><span class="close-btn" onclick="closeModal('historyModal')">&times;</span><h2 style="text-align:center">LỊCH SỬ GIAO DỊCH</h2><div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>Thời gian</th><th>Dịch vụ/Acc</th><th>Giá</th><th>Info / Status</th></tr></thead><tbody id="history-list-body"></tbody></table></div></div></div>
+
+    <div id="adminModal" class="modal">
+        <div class="modal-content" style="width:95%;max-width:1000px">
+            <span class="close-btn" onclick="closeModal('adminModal')">&times;</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h2 style="text-align:center;color:#e67e22; margin:0;">QUẢN TRỊ VIÊN</h2>
+            </div>
+            
+            <div class="admin-tabs">
+                <div class="admin-tab active" onclick="switchAdminTab('users')">Thành Viên</div>
+                <div class="admin-tab" onclick="switchAdminTab('products')">Sản Phẩm</div>
+                <div class="admin-tab" onclick="switchAdminTab('orders')">Đơn Hàng <span id="order-badge" style="background:red;padding:2px 6px;border-radius:10px;font-size:10px;color:#fff;display:none">0</span></div>
+                <div class="admin-tab" onclick="switchAdminTab('deposit')">Duyệt Nạp</div>
+                <div class="admin-tab" onclick="switchAdminTab('settings')">Cài Đặt</div>
+            </div>
+            <div id="admin-users" style="display:block"><div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>User</th><th>Số dư</th><th>Hành động</th></tr></thead><tbody id="user-list-body"></tbody></table></div></div>
+            <div id="admin-products" style="display:none"><div class="add-product-form"><h4 style="color:#27ae60;margin-bottom:10px">THÊM SP</h4><select id="new-prod-type" class="form-control" onchange="toggleProdInput()"><option value="random">📦 KHO RANDOM</option><option value="single">👑 ACC VIP</option><option value="service">🛠️ DỊCH VỤ</option></select><input type="text" id="new-prod-name" class="form-control" placeholder="Tên Game"><div style="display:flex;gap:10px"><input type="number" id="new-prod-price" class="form-control" placeholder="Giá"><input type="text" id="new-prod-img" class="form-control" placeholder="Link ảnh"></div><div id="input-single" style="display:none"><input type="text" id="new-prod-acc" class="form-control" placeholder="User|Pass (VIP)"></div><button class="btn-submit" onclick="addNewProduct()" style="width:100%;">ĐĂNG BÁN</button></div><div style="overflow-x:auto;max-height:400px"><table class="admin-table"><thead><tr><th>Loại</th><th>Tên</th><th>Giá</th><th>Chi tiết</th><th>Xóa</th></tr></thead><tbody id="product-list-body"></tbody></table></div></div>
+            <div id="admin-orders" style="display:none"><div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>Time</th><th>Khách</th><th>Dịch vụ</th><th>Acc Game</th><th>Ghi chú</th><th>Trạng thái</th><th>Hành động</th></tr></thead><tbody id="order-list-body"></tbody></table></div></div>
+            
+            <div id="admin-deposit" style="display:none">
+                <div class="section-title">Đơn nạp chờ duyệt</div>
+                <div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>Khách</th><th>Loại</th><th>Thông tin</th><th>Hành động</th></tr></thead><tbody id="deposit-pending-body"></tbody></table></div>
+                
+                <div class="section-title" style="border-color:#ccc; color:#777; margin-top:30px">Lịch sử đã duyệt</div>
+                <div style="overflow-x:auto; max-height:300px"><table class="admin-table"><thead><tr><th>Khách</th><th>Loại</th><th>Thông tin</th><th>Kết quả</th></tr></thead><tbody id="deposit-history-body"></tbody></table></div>
+            </div>
+            
+            <div id="admin-settings" style="display:none"><div class="add-product-form"><h4 style="color:#e67e22">ĐỔI PASS ADMIN</h4><input type="password" id="new-admin-pass" class="form-control" placeholder="Mật khẩu mới"><button class="btn-submit" onclick="changeAdminPass()">LƯU</button></div></div>
+        </div>
+    </div>
+
+    <div id="stockModal" class="modal"><div class="modal-content" style="max-width:500px"><span class="close-btn" onclick="closeModal('stockModal')">&times;</span><h2 style="text-align:center;color:#27ae60">NẠP KHO</h2><textarea id="stock-input" class="form-control" rows="5" placeholder="Mỗi dòng 1 acc"></textarea><button class="btn-submit" onclick="addStockAction()">THÊM</button><div style="max-height:150px;overflow-y:auto;margin-top:10px;font-size:12px;color:#555" id="current-stock-list"></div></div></div>
+
+    <script>
+        // --- CẤU HÌNH NGÂN HÀNG ---
+        const BANK_CONFIG = {
+            ID: 'MB',           
+            ACC: '0333666999',  
+            NAME: 'NGUYEN VAN A', 
+            TEMPLATE: 'compact' 
+        };
+
+        const DB_KEY='blackrb_v16_users', PROD_KEY='blackrb_v16_products', ORDER_KEY='blackrb_v16_orders', SESSION_KEY='blackrb_v16_session';
+        let currentUser=null, currentFilter='all', currentEditingId=null, lastPendingCount=0;
+
+        const defaultData = {
+            users: [{username:'admin',password:'123',balance:99999999,role:'admin',history:[]}, {username:'admin2',password:'123',balance:99999999,role:'admin',history:[]}, {username:'khach',password:'123',balance:0,role:'user',history:[]}],
+            products: [{id:1,type:"service",name:"Cày Rank Cao Thủ",price:50000,img:"https://placehold.co/400x225/3498db/ffffff?text=SERVICE"}]
+        };
+
+        function initSystem() {
+            if(!localStorage.getItem(DB_KEY)) saveUsers(defaultData.users);
+            if(!localStorage.getItem(PROD_KEY)) saveProducts(defaultData.products);
+            if(!localStorage.getItem(ORDER_KEY)) saveOrders([]);
+            renderShop(); checkSession();
+            
+            setInterval(() => {
+                if(currentUser && currentUser.role === 'admin') {
+                    const orders = getOrders();
+                    const pend = orders.filter(o => o.status === 'pending').length;
+                    const badge = document.getElementById('order-badge');
+                    if(pend > 0) { badge.style.display = 'inline-block'; badge.innerText = pend; } else badge.style.display = 'none';
+                    if(pend > lastPendingCount) { 
+                        showToast(`🔔 Có ${pend} yêu cầu mới!`); 
+                        if(document.getElementById('adminModal').style.display === 'block') { renderAdminOrders(); renderDepositList(); } 
+                    }
+                    lastPendingCount = pend;
+                }
+            }, 3000);
+        }
+
+        /* --- DEPOSIT SYSTEM --- */
+        function openDepositModal() { if(!currentUser) return openModal('loginModal'); switchDepTab('bank'); updateQR(); openModal('depositModal'); }
+        function switchDepTab(tab, btn) {
+            document.getElementById('tab-bank').style.display = (tab === 'bank') ? 'block' : 'none';
+            document.getElementById('tab-card').style.display = (tab === 'card') ? 'block' : 'none';
+            if(btn) { document.querySelectorAll('.deposit-tab').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+            else { document.querySelectorAll('.deposit-tab')[0].classList.add('active'); document.querySelectorAll('.deposit-tab')[1].classList.remove('active'); }
+        }
+        function updateQR() {
+            const amount = document.getElementById('bank-amount').value;
+            const content = `NAPTIEN ${currentUser.username}`;
+            const qrSrc = `https://img.vietqr.io/image/${BANK_CONFIG.ID}-${BANK_CONFIG.ACC}-${BANK_CONFIG.TEMPLATE}.png?amount=${amount}&addInfo=${content}&accountName=${encodeURIComponent(BANK_CONFIG.NAME)}`;
+            document.getElementById('vietqr-img').src = qrSrc;
+            document.getElementById('qr-content').innerText = content;
+        }
+        
+        function handleBankTransferConfirm() {
+            const amount = document.getElementById('bank-amount').value;
+            if(!confirm(`Xác nhận đã chuyển khoản ${formatMoney(amount)}?`)) return;
+            
+            const newOrder = { 
+                id: Date.now(), buyer: currentUser.username, serviceName: `Nạp Bank (QR)`, 
+                price: parseInt(amount), acc_info: `Chuyển khoản: ${formatMoney(parseInt(amount))}`, 
+                note: "Đợi tiền về...", status: 'pending', time: new Date().toLocaleString(), type: 'deposit_bank' 
+            };
+            const orders = getOrders(); orders.push(newOrder); saveOrders(orders);
+            // Sync history - Fix Lỗi V15
+            const users = getUsers(); const uIdx = users.findIndex(u => u.username === currentUser.username);
+            if(!users[uIdx].history) users[uIdx].history = [];
+            users[uIdx].history.push({type:'deposit_bank', orderId:newOrder.id, time:newOrder.time, item:newOrder.serviceName, price:newOrder.price, info:newOrder.acc_info, status:'pending'});
+            saveUsers(users);
+            
+            alert("Đã tạo yêu cầu nạp! Vui lòng chờ Admin duyệt."); closeModal('depositModal');
+        }
+
+        function handleDepositCard(e) {
+            e.preventDefault(); const type = document.getElementById('card-type').value; const amount = document.getElementById('card-amount').value; const seri = document.getElementById('card-seri').value; const code = document.getElementById('card-code').value;
+            if(!type || !amount || !seri || !code) return alert("Nhập đủ thông tin!");
+            const newOrder = { id: Date.now(), buyer: currentUser.username, serviceName: `Nạp Thẻ ${type}`, price: parseInt(amount), acc_info: `Mệnh giá: ${formatMoney(parseInt(amount))}\nSeri: ${seri}\nCode: ${code}`, note: "Chờ duyệt...", status: 'pending', time: new Date().toLocaleString(), type: 'deposit_card' };
+            const orders = getOrders(); orders.push(newOrder); saveOrders(orders);
+            // Sync history - Fix Lỗi V15
+            const users = getUsers(); const uIdx = users.findIndex(u => u.username === currentUser.username);
+            if(!users[uIdx].history) users[uIdx].history = [];
+            users[uIdx].history.push({type:'deposit_card', orderId:newOrder.id, time:newOrder.time, item:newOrder.serviceName, price:newOrder.price, info:newOrder.acc_info, status:'pending'});
+            saveUsers(users);
+            alert("Đã gửi thẻ! Vui lòng đợi Admin duyệt."); closeModal('depositModal');
+        }
+
+        // --- Render Deposit List for Admin (Split Pending/History) ---
+        function renderDepositList() {
+            const tbPending = document.getElementById('deposit-pending-body'); 
+            const tbHistory = document.getElementById('deposit-history-body');
+            tbPending.innerHTML = ''; tbHistory.innerHTML = '';
+            
+            getOrders().reverse().forEach(o => {
+                if(o.type === 'deposit_card' || o.type === 'deposit_bank') {
+                    if(o.status === 'pending') {
+                        tbPending.innerHTML += `<tr>
+                            <td>${o.buyer}<br><small>${o.time}</small></td>
+                            <td>${o.serviceName}</td>
+                            <td class="acc-info-cell">${o.acc_info}</td>
+                            <td><button class="btn-action btn-done" onclick="approveDeposit(${o.id}, ${o.price}, '${o.buyer}')">Duyệt</button>
+                                <button class="btn-action btn-cancel" onclick="updateOrderStatus(${o.id}, 'cancelled')">Hủy</button></td>
+                        </tr>`;
+                    } else {
+                        tbHistory.innerHTML += `<tr>
+                            <td>${o.buyer}<br><small>${o.time}</small></td>
+                            <td>${o.serviceName}</td>
+                            <td class="acc-info-cell" style="font-weight:normal; font-size:11px">${o.acc_info}</td>
+                            <td><span class="badge ${o.status==='done'?'bg-done':'bg-cancel'}">${o.status}</span></td>
+                        </tr>`;
+                    }
+                }
+            });
+            if(tbPending.innerHTML === '') tbPending.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#999">Không có đơn chờ duyệt</td></tr>';
+        }
+
+        function approveDeposit(id, amount, username) {
+            if(confirm(`Duyệt nạp ${formatMoney(amount)} cho ${username}?`)) {
+                const users = getUsers(); const uIdx = users.findIndex(u => u.username === username);
+                if(uIdx !== -1) { users[uIdx].balance += amount; saveUsers(users); }
+                updateOrderStatus(id, 'done'); renderAdminUsers(); alert("Đã cộng tiền!");
+            }
+        }
+
+        /* --- STANDARD FUNCTIONS --- */
+        function showToast(msg) { const b = document.getElementById('toast-box'), t = document.createElement('div'); t.className = 'toast'; t.innerHTML = `<i class="fas fa-bell"></i> <span>${msg}</span>`; b.appendChild(t); setTimeout(() => { t.remove(); }, 4000); }
+        function getUsers() { return JSON.parse(localStorage.getItem(DB_KEY))||[]; }
+        function saveUsers(d) { localStorage.setItem(DB_KEY, JSON.stringify(d)); }
+        function getProducts() { return JSON.parse(localStorage.getItem(PROD_KEY))||[]; }
+        function saveProducts(d) { localStorage.setItem(PROD_KEY, JSON.stringify(d)); }
+        function getOrders() { return JSON.parse(localStorage.getItem(ORDER_KEY))||[]; }
+        function saveOrders(d) { localStorage.setItem(ORDER_KEY, JSON.stringify(d)); }
+        function formatMoney(n){ return new Intl.NumberFormat('vi-VN').format(n)+' đ'; }
+        function filterShop(t,b) { currentFilter=t; if(b){ document.querySelectorAll('.shop-tab').forEach(x=>x.classList.remove('active')); b.classList.add('active'); } renderShop(); }
+        function renderShop() {
+            const ps=getProducts(), c=document.getElementById('product-list'); c.innerHTML='';
+            const f=(currentFilter==='all')?ps:ps.filter(x=>x.type===currentFilter);
+            if(f.length===0){c.innerHTML='<p style="color:#777;grid-column:1/-1;text-align:center">Chưa có sản phẩm</p>';return;}
+            f.forEach(p=>{
+                let s='',b='',t='';
+                if(p.type==='service'){ t='<div class="tag-type tag-service">DỊCH VỤ</div>'; s='<span style="color:#3498db">Gửi TK/MK</span>'; b=`<button class="btn-view-all service" onclick="openServiceModal(${p.id})">THUÊ NGAY</button>`; }
+                else if(p.type==='random'){ t='<div class="tag-type tag-random">RANDOM</div>'; const k=p.accounts?p.accounts.length:0; if(k>0){s=`Còn: ${k}`;b=`<button class="btn-view-all" onclick="buyItem(${p.id})">MUA NGAY</button>`;}else{s='<span style="color:red">HẾT</span>';b='<button class="btn-view-all" disabled>HẾT HÀNG</button>';} }
+                else { t='<div class="tag-type tag-vip">VIP</div>'; s='Acc Duy Nhất'; b=`<button class="btn-view-all" onclick="buyItem(${p.id})">MUA NGAY</button>`; }
+                c.innerHTML+=`<div class="game-card">${t}<img src="${p.img}" class="game-thumb" onerror="this.src='https://placehold.co/400x225/ecf0f1/333?text=ANH+GAMING'"><div class="game-content"><div class="game-title">${p.name}</div><div class="stock-count">${s}</div>${b}<span class="game-price">${formatMoney(p.price)}</span></div></div>`;
+            });
+        }
+        function openServiceModal(id) { if(!currentUser)return openModal('loginModal'); document.getElementById('service-id-hidden').value=id; openModal('serviceModal'); }
+        function submitServiceOrder() {
+            const pid=parseInt(document.getElementById('service-id-hidden').value), u=document.getElementById('svc-user').value, p=document.getElementById('svc-pass').value;
+            if(!u||!p)return alert("Nhập đủ thông tin!");
+            const prod=getProducts().find(x=>x.id===pid), us=getUsers(), idx=us.findIndex(x=>x.username===currentUser.username);
+            if(us[idx].balance<prod.price)return alert("Thiếu tiền!");
+            us[idx].balance-=prod.price;
+            const oid=Date.now();
+            const ords=getOrders(); ords.push({id:oid, buyer:currentUser.username, serviceName:prod.name, price:prod.price, acc_info:`User:${u}|Pass:${p}|Note:${document.getElementById('svc-note').value}`, status:'pending', time:new Date().toLocaleString(), admin_reply:'', type:'service'});
+            saveOrders(ords);
+            if(!us[idx].history)us[idx].history=[]; us[idx].history.push({type:'service', orderId:oid, time:new Date().toLocaleString(), item:prod.name, price:prod.price, status:'pending'});
+            saveUsers(us); checkSession(); closeModal('serviceModal'); alert("Đã gửi yêu cầu!");
+        }
+        function buyItem(id) {
+            if(!currentUser)return openModal('loginModal');
+            const ps=getProducts(), p=ps.find(x=>x.id===id), us=getUsers(), idx=us.findIndex(x=>x.username===currentUser.username);
+            if(us[idx].balance<p.price)return alert("Thiếu tiền!");
+            if(confirm(`Mua ${p.name}?`)){
+                let info='';
+                if(p.type==='random'){ if(!p.accounts||p.accounts.length===0)return alert("Hết hàng!"); info=p.accounts.shift(); saveProducts(ps); }
+                else { info=p.acc_info; saveProducts(ps.filter(x=>x.id!==id)); }
+                us[idx].balance-=p.price;
+                if(!us[idx].history)us[idx].history=[]; us[idx].history.push({type:'acc', time:new Date().toLocaleString(), item:p.name, price:p.price, info:info});
+                saveUsers(us); checkSession(); renderShop(); alert(`Mua thành công!\nInfo: ${info}`); openHistory();
+            }
+        }
+        function openAdmin() { renderAdminUsers(); renderAdminProducts(); renderAdminOrders(); renderDepositList(); openModal('adminModal'); toggleDropdown(); }
+        function renderAdminOrders() {
+            const tb=document.getElementById('order-list-body'); tb.innerHTML='';
+            getOrders().reverse().forEach(o=>{
+                if(o.type === 'service') {
+                    let btn='', badge=o.status==='pending'?'bg-pending':(o.status==='processing'?'bg-processing':(o.status==='done'?'bg-done':'bg-cancel'));
+                    if(o.status==='pending') btn=`<button class="btn-action btn-process" onclick="updOrd(${o.id},'processing')">Nhận</button> <button class="btn-action btn-cancel" onclick="updOrd(${o.id},'cancelled')">Hủy</button>`;
+                    else if(o.status==='processing') btn=`<button class="btn-action btn-done" onclick="updOrd(${o.id},'done')">Xong</button>`;
+                    else btn='-';
+                    tb.innerHTML+=`<tr><td>${o.buyer}<br><small style="color:#777">${o.time}</small></td><td>${o.serviceName}</td><td class="acc-info-cell">${o.acc_info}</td><td>${o.admin_reply||''}</td><td><span class="badge ${badge}">${o.status}</span></td><td>${btn}</td></tr>`;
+                }
+            });
+        }
+        function updOrd(id,st) { let r=''; if(st==='done')r=prompt("Kết quả/Lời nhắn:"); if(st==='cancelled')r=prompt("Lý do hủy:"); updateOrderStatus(id, st, r); }
+        function updateOrderStatus(id, st, r) { const os=getOrders(), i=os.findIndex(x=>x.id===id); if(i!==-1){ os[i].status=st; if(r)os[i].admin_reply=r; saveOrders(os); renderAdminOrders(); renderDepositList(); } }
+        function renderAdminUsers(){ document.getElementById('user-list-body').innerHTML=getUsers().map(u=>`<tr><td>${u.username}</td><td style="color:#27ae60;font-weight:bold">${formatMoney(u.balance)}</td><td><button style="background:#2ecc71;border:none;color:#fff;padding:5px 10px;border-radius:3px;cursor:pointer" onclick="admAddMoney('${u.username}')">+</button></td></tr>`).join(''); }
+        function admAddMoney(u){ const a=prompt("Số tiền:"); if(a){ const us=getUsers(); us.find(x=>x.username===u).balance+=parseInt(a); saveUsers(us); checkSession(); renderAdminUsers(); } }
+        function renderAdminProducts(){ document.getElementById('product-list-body').innerHTML=getProducts().map(p=>`<tr><td>${p.type}</td><td>${p.name}</td><td>${formatMoney(p.price)}</td><td>${p.type==='random'?`<button style="background:#f39c12;border:none;padding:5px;border-radius:3px;cursor:pointer" onclick="openStock(${p.id})">Kho:${p.accounts?p.accounts.length:0}</button>`:'-'}</td><td><button style="background:#e74c3c;border:none;color:#fff;padding:5px;border-radius:3px;cursor:pointer" onclick="delProd(${p.id})">X</button></td></tr>`).join(''); }
+        function addNewProduct(){ const t=document.getElementById('new-prod-type').value, n=document.getElementById('new-prod-name').value, p=parseInt(document.getElementById('new-prod-price').value), i=document.getElementById('new-prod-img').value; if(!n||!p)return; const obj={id:Date.now(),type:t,name:n,price:p,img:i||"https://placehold.co/400x225"}; if(t==='single')obj.acc_info=document.getElementById('new-prod-acc').value; if(t==='random')obj.accounts=[]; const ps=getProducts(); ps.push(obj); saveProducts(ps); renderAdminProducts(); renderShop(); alert("OK"); }
+        function delProd(id){ if(confirm("Xóa?")){ saveProducts(getProducts().filter(x=>x.id!==id)); renderAdminProducts(); renderShop(); } }
+        function openStock(id){ currentEditingId=id; document.getElementById('current-stock-list').innerHTML=(getProducts().find(x=>x.id===id).accounts||[]).join('<br>'); openModal('stockModal'); }
+        function addStockAction(){ const t=document.getElementById('stock-input').value; if(t){ const ps=getProducts(),p=ps.find(x=>x.id===currentEditingId); p.accounts=(p.accounts||[]).concat(t.split('\n').filter(x=>x.trim())); saveProducts(ps); closeModal('stockModal'); renderAdminProducts(); renderShop(); } }
+        function changeAdminPass(){ const n=document.getElementById('new-admin-pass').value; if(!n)return; const us=getUsers(), i=us.findIndex(x=>x.username===currentUser.username); us[i].password=n; saveUsers(us); alert("Xong"); logout(); }
+        function toggleProdInput(){ document.getElementById('input-single').style.display=(document.getElementById('new-prod-type').value==='single')?'block':'none'; }
+        function handleUserChangePass(e){ e.preventDefault(); const o=document.getElementById('cp-old').value, n=document.getElementById('cp-new').value, c=document.getElementById('cp-confirm').value; if(currentUser.password!==o)return alert("Mật khẩu cũ sai!"); if(n!==c)return alert("Mật khẩu mới không khớp!"); const us=getUsers(), i=us.findIndex(x=>x.username===currentUser.username); us[i].password=n; saveUsers(us); alert("Đổi thành công!"); logout(); }
+        function openHistory(){ if(!currentUser)return; const tb=document.getElementById('history-list-body'); tb.innerHTML=''; const us=getUsers(), u=us.find(x=>x.username===currentUser.username), os=getOrders(); [...(u.history||[])].reverse().forEach(h=>{ let info=h.info, st=''; if(h.type==='service' || h.type==='deposit_card' || h.type==='deposit_bank'){ const o=os.find(x=>x.id===h.orderId); if(o){h.status=o.status; h.reply=o.admin_reply;} st=`<span class="badge ${h.status==='pending'?'bg-pending':h.status==='done'?'bg-done':'bg-cancel'}">${h.status}</span> ${h.reply||''}`; info=st; } else info=`<span style="color:#e67e22;font-family:monospace;font-weight:bold">${h.info}</span>`; tb.innerHTML+=`<tr><td>${h.time}</td><td>${h.item}</td><td style="color:#e74c3c;font-weight:bold">${formatMoney(h.price)}</td><td class="acc-info-cell">${info}</td></tr>`; }); openModal('historyModal'); toggleDropdown(); }
+        function switchAdminTab(t){ document.querySelectorAll('.admin-tab').forEach(x=>x.classList.remove('active')); ['users','products','orders','deposit','settings'].forEach((x,i)=>{ document.getElementById('admin-'+x).style.display=(t===x)?'block':'none'; if(t===x)document.querySelectorAll('.admin-tab')[i].classList.add('active'); }); }
+        function checkSession(){ const s=localStorage.getItem(SESSION_KEY); if(s){ const u=JSON.parse(s), db=getUsers().find(x=>x.username===u.username); if(db){currentUser=db; localStorage.setItem(SESSION_KEY,JSON.stringify(currentUser)); updateUI(true);} else logout(); } else updateUI(false); }
+        function updateUI(l){ document.getElementById('auth-guest').style.display=l?'none':'block'; document.getElementById('auth-user').style.display=l?'flex':'none'; if(l){ document.getElementById('display-username').innerText=currentUser.username; document.getElementById('display-balance').innerText=formatMoney(currentUser.balance); const admin=currentUser.role==='admin'; document.getElementById('btn-admin-panel').style.display=admin?'block':'none'; } }
+        function handleLogin(e){ e.preventDefault(); const u=document.getElementById('login-user').value, p=document.getElementById('login-pass').value, user=getUsers().find(x=>x.username===u&&x.password===p); if(user){localStorage.setItem(SESSION_KEY,JSON.stringify(user));closeModal('loginModal');checkSession();}else alert("Sai thông tin!"); }
+        function handleRegister(e){ e.preventDefault(); const u=document.getElementById('reg-user').value, p=document.getElementById('reg-pass').value; if(getUsers().find(x=>x.username===u))return alert("Tên đã tồn tại!"); if(u.includes('admin'))return alert("Tên không hợp lệ!"); const us=getUsers(); us.push({username:u,password:p,balance:0,role:'user',history:[]}); saveUsers(us); closeModal('registerModal'); openModal('loginModal'); alert("Đăng ký thành công!"); }
+        function logout(){ localStorage.removeItem(SESSION_KEY); location.reload(); }
+        function openModal(id){ document.getElementById(id).style.display='block'; }
+        function closeModal(id){ document.getElementById(id).style.display='none'; }
+        function toggleDropdown(){ document.getElementById('userDropdown').classList.toggle('show'); }
+        window.onclick=function(e){ if(e.target.classList.contains('modal'))e.target.style.display='none'; if(!e.target.closest('.user-profile'))document.getElementById('userDropdown').classList.remove('show'); }
+    </script>
+</body>
+</html>
